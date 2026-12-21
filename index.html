@@ -59,7 +59,7 @@ footer{color:var(--mute);font-size:16px;margin-top:28px}
 <section class="right" aria-live="polite"><h2>Right now</h2><p class="big2" id="rn"></p><dl><dt>Next free to chat</dt><dd id="rc"></dd></dl></section>
 <section class="contact" id="contact"><h3>Call or text Michelle</h3><p class="num" id="num"></p><div class="go" id="cgo"><a id="call" class="ghost" href="tel:">Call</a><a id="txt1" href="sms:">Text</a></div><p class="hint" id="ch">Call or text. When Michelle is on the road, calling is OK.</p></section>
 
-<div class="tabs" id="tabs" role="group" aria-label="Calendar view"><button data-v="day">Today</button><button data-v="tom">Tomorrow</button><button data-v="week">Week</button><button data-v="month">Month</button></div><h2 id="ttl" aria-live="polite"></h2><div id="cal"></div><div class="step" id="step"><button data-n="-1">Earlier</button><button data-n="0">Today</button><button data-n="1">Later</button></div></div></div>
+<div class="tabs" id="tabs" role="group" aria-label="Calendar view"><button data-v="day">Today</button><button data-v="tom">Tomorrow</button><button data-v="week">Week</button><button data-v="month">Month</button></div><h2 id="ttl" aria-live="polite"></h2><div id="cal"></div><p class="hint">Yellow times are flexible. Michelle can move work around to meet. Text the day, the time and what it's for.</p><div class="step" id="step"><button data-n="-1">Earlier</button><button data-n="0">Today</button><button data-n="1">Later</button></div></div></div>
 <div class="band"><div class="in"><section class="tell"><h3>Send Michelle a message</h3><label for="nt">Want to book a volunteer time? Say the day, the time and what it's for.<br><b>Want a video call? Paste the link here.</b></label><textarea id="nt" rows="4" maxlength="800"></textarea><div class="go"><a id="tx" href="sms:">Text it</a><button id="cp">Copy</button></div><p class="hint" id="h" role="status"></p></section>
 <footer>Updated <!--updated-->December 19, 2026<!--/updated-->. Plans can change. Times are Atlantic, with Ontario below. Wren, Michelle's AI helper, keeps this page up to date.</footer></div></div>
 <script type="application/json" id="data"><!--data-->
@@ -83,7 +83,7 @@ const day=k=>{const[y,m,d]=k.split('-');return new Date(y,m-1,d,12)},iso=d=>d.ge
 const hm=(a,b)=>(a%12||12)+':'+b+(a%24<12?' am':' pm'),two=t=>{const[a,b]=t.split(':');return[hm((+a+1)%24,b),hm(+a,b)]};
 const tl=k=>(X.timeline?.[k]||[]).filter(x=>/^\d\d:\d\d$/.test(x.t||'')).sort((a,b)=>a.t.localeCompare(b.t));
 const back=(k,t)=>{for(const d of [k,iso(plus(day(k),1))]){const x=tl(d).find(x=>(d>k||x.t>t)&&ok(x.call)!=='no');if(x)return 'Back at '+two(x.t)[0]+' Atlantic'}return 'Busy for now'};
-const chip=(c,k,t,n)=>'<span class="cl '+ok(c)+'">'+(ok(c)==='yes'?'Free to chat':ok(c)==='no'?back(k,t):car(n)?'OK to call or text':'Around, send a text')+'</span>';
+const chip=(c,k,t,n)=>'<span class="cl '+ok(c)+'">'+(ok(c)==='yes'?'Free to chat':ok(c)==='no'?back(k,t):car(n)?'OK to call or text':'Flexible. Text to book.')+'</span>';
 const E=[...X.events].sort((a,b)=>a.date.localeCompare(b.date)),on=k=>E.filter(e=>e.date<=k&&(e.end||e.date)>=k);
 const ev=e=>'<div>'+(e.busy?'<span class="tag">Busy</span>':'')+esc(e.title)+(e.time||e.note?'<p>'+esc([e.time,e.note].filter(Boolean).join('. '))+'</p>':'')+'</div>';
 let v='day',at=now();
